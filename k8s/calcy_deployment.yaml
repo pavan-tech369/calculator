@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calcy-deployment
+  labels:
+    app: calcy
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: calcy
+  template:
+    metadata:
+      labels:
+        app: calcy
+    spec:
+      containers:
+      - name: calcy-c
+        image: pavangurjar/calculator:v1
+        ports:
+        - containerPort: 5000
